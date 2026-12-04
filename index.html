@@ -11,11 +11,10 @@
   <header class="topbar">
     <div class="brand">Open 3D Human Anatomy Atlas</div>
     <nav class="nav-links">
-      <a href="./premiere/">Premiere</a>
-      <a href="#street-scene">3D museum</a>
-      <a href="#props">All 100 objects</a>
+      <a href="#street-scene">3D atlas</a>
+      <a href="#props">All 30 models</a>
       <a href="#credits">Credits</a>
-      <a href="./CONTRIBUTING.md">Contribute</a>
+      <a href="https://loopfunder.com/help-build/human-anatomy-3d" target="_blank" rel="noopener">Contribute on Loopfunder</a>
       <a href="./docs/FORMAT.md">Format</a>
       <a href="./docs/QUALITY.md">Quality floor</a>
     </nav>
@@ -23,17 +22,17 @@
 
   <section class="hero">
     <div>
-      <p class="eyebrow">Public-Domain CC0 3D Museum</p>
-      <h1>Ten thousand everyday objects, sculpted in Blender.</h1>
+      <p class="eyebrow">Public-Domain CC0 3D Medical Atlas</p>
+      <h1>Open human anatomy, sculpted in Blender.</h1>
       <p>
-        Kitchen espresso pots, brass desk lamps, vintage cameras, bentwood chairs, bonsai planters,
-        and mechanical instruments modelled in Blender as self-contained embedded glTF 2.0 bundles.
+        Skeletal structures, cardiac chambers, cranial bones, organs, and neuroanatomy sculpted in Blender
+        as self-contained embedded glTF 2.0 reference models under CC0 public domain.
       </p>
-      <div id="kit-stats" class="stats-pill">Loading 3D museum...</div>
+      <div id="kit-stats" class="stats-pill">Loading 3D anatomy atlas...</div>
     </div>
     <picture>
       <source media="(max-width: 640px)" srcset="./shots/world-mobile.jpg">
-      <img class="hero-shot" src="./shots/world.jpg" alt="Public-domain CC0 3D museum featuring six Blender-sculpted founding objects">
+      <img class="hero-shot" src="./shots/world.jpg" alt="Four-Chambered Human Heart sculpted in Blender for the Open 3D Human Anatomy Atlas">
     </picture>
   </section>
 
@@ -77,18 +76,18 @@
     </section>
 
     <aside id="inspector" class="inspector" aria-live="polite">
-      <p>Select any sculpted object or open gallery plinth to inspect its geometry and ticket.</p>
+      <p>Select any sculpted anatomical model or open plinth to inspect its geometry and ticket.</p>
     </aside>
   </main>
 
   <section id="props" class="section">
     <div class="section-head">
-      <h2>Opening 100 gallery plinths</h2>
+      <h2>Opening 30 anatomical plinths</h2>
       <label>
         Filter:
         <select id="prop-filter">
-          <option value="all">All 100 objects</option>
-          <option value="built">Sculpted objects</option>
+          <option value="all">All 30 models</option>
+          <option value="built">Sculpted models</option>
           <option value="open">Open tickets</option>
           <option value="starter">Starter (light effort)</option>
           <option value="standard">Standard (standard effort)</option>
@@ -100,7 +99,7 @@
   </section>
 
   <section id="credits" class="section">
-    <h2>Sculptor credits</h2>
+    <h2>Atlas contributors</h2>
     <div class="credits-box">
       <ul id="credits-list"></ul>
     </div>
