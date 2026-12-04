@@ -1,0 +1,1663 @@
+{
+  "version": 1,
+  "project": "blender-10k",
+  "generated_by": "tools/registry/build-parts-index.mjs",
+  "counts": {
+    "total": 30,
+    "built": 0,
+    "open": 30
+  },
+  "credits": [],
+  "items": [
+    {
+      "id": "o0001",
+      "item_id": "o0001",
+      "title": "Human Cranium & Mandible",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -6,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0001.svg",
+      "detail": {
+        "summary": "Anatomically proportioned ivory-bone skull with cranial sutures, zygomatic arches, nasal cavity, orbital rims, teeth arcades, and articulated mandible.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0001.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0001/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0002",
+      "item_id": "o0002",
+      "title": "Four-Chambered Human Heart",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -3.5999999999999996,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0002.svg",
+      "detail": {
+        "summary": "Realistic myocardium geometry with left/right atria and ventricles, ascending aorta arch, superior vena cava, pulmonary trunk, and coronary vessels.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0002.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0002/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0003",
+      "item_id": "o0003",
+      "title": "Thoracic Ribcage & Sternum",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.2,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0003.svg",
+      "detail": {
+        "summary": "Twelve paired curved costal arches, costal cartilage transitions, manubrium, sternal body, xiphoid process, and thoracic spine anchor.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0003.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0003/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0004",
+      "item_id": "o0004",
+      "title": "Bronchial Tree & Paired Lungs",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.2,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0004.svg",
+      "detail": {
+        "summary": "Cartilaginous tracheal rings bifurcating into primary/secondary bronchi and detailed multi-lobed right and left lung geometry.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0004.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0004/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0005",
+      "item_id": "o0005",
+      "title": "Cervical & Thoracic Vertebral Column",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          3.5999999999999996,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0005.svg",
+      "detail": {
+        "summary": "Stacked articulated vertebrae with spinous processes, transverse foramina, vertebral bodies, and fibrocartilage intervertebral discs.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0005.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0005/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0006",
+      "item_id": "o0006",
+      "title": "Human Brain & Cerebellum",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          6,
+          0,
+          -4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0006.svg",
+      "detail": {
+        "summary": "Bi-hemispheric cerebral cortex with accurate sulci and gyri folds, foliated cerebellum, pons, and brainstem medulla.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0006.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0006/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0007",
+      "item_id": "o0007",
+      "title": "Pelvic Girdle & Sacrum",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -6,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0007.svg",
+      "detail": {
+        "summary": "Paired os coxae (ilium, ischium, pubis) with acetabular sockets, pubic symphysis, sacroiliac joints, and curved sacrum/coccyx.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0007.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0007/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0008",
+      "item_id": "o0008",
+      "title": "Right Hand Skeletal & Tendon Assembly",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -3.5999999999999996,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0008.svg",
+      "detail": {
+        "summary": "Eight carpal bones, five metacarpals, fourteen phalanges, extensor tendon bands, and distal radius/ulna wrist articulation.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0008.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0008/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0009",
+      "item_id": "o0009",
+      "title": "Femur & Articulated Knee Joint",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.2,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0009.svg",
+      "detail": {
+        "summary": "Distal femur condyles, patella, tibial plateau, fibular head, menisci cushions, and cruciate/collateral ligament bands.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0009.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0009/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0010",
+      "item_id": "o0010",
+      "title": "Human Eye & Extraocular Muscles",
+      "category": "anatomy",
+      "tier": "starter",
+      "points": 5,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.2,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0010.svg",
+      "detail": {
+        "summary": "Sclera globe, transparent corneal dome, textured iris, optic nerve stalk, and six rectus/oblique muscle insertions.",
+        "tier": "starter",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0010.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0010/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0011",
+      "item_id": "o0011",
+      "title": "Liver, Gallbladder & Biliary Ducts",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          3.5999999999999996,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0011.svg",
+      "detail": {
+        "summary": "Wedge-shaped hepatic lobes, falciform ligament, recessed green-olive gallbladder, portal vein, and common bile duct.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0011.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0011/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0012",
+      "item_id": "o0012",
+      "title": "Paired Kidneys & Renal Vasculature",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          6,
+          0,
+          -2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0012.svg",
+      "detail": {
+        "summary": "Bean-shaped retroperitoneal kidneys with adrenal caps, renal arteries/veins branching from abdominal aorta, and descending ureters.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0012.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0012/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0013",
+      "item_id": "o0013",
+      "title": "Scapula, Clavicle & Shoulder Joint",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -6,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0013.svg",
+      "detail": {
+        "summary": "Triangular shoulder blade with spine and acromion, S-curved clavicle, humeral head, and rotator cuff tendon attachments.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0013.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0013/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0014",
+      "item_id": "o0014",
+      "title": "Human Stomach & Duodenal C-Loop",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -3.5999999999999996,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0014.svg",
+      "detail": {
+        "summary": "J-shaped muscular pouch with cardia, fundus, lesser/greater curvatures, pyloric sphincter, and proximal duodenum.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0014.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0014/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0015",
+      "item_id": "o0015",
+      "title": "Inner Ear Ossicles & Cochlea",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.2,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0015.svg",
+      "detail": {
+        "summary": "Spiral bony labyrinth cochlea, three orthogonal semicircular canals, malleus, incus, stapes, and tympanic ring.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0015.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0015/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0016",
+      "item_id": "o0016",
+      "title": "Larynx, Hyoid & Vocal Apparatus",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.2,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0016.svg",
+      "detail": {
+        "summary": "Thyroid and cricoid cartilages, leaf-shaped epiglottis, U-shaped hyoid bone, and upper tracheal rings.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0016.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0016/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0017",
+      "item_id": "o0017",
+      "title": "Right Foot Skeletal Arch Assembly",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          3.5999999999999996,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0017.svg",
+      "detail": {
+        "summary": "Calcaneus heel, talus dome, tarsal midfoot, five metatarsals, and fourteen toe phalanges forming longitudinal and transverse arches.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0017.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0017/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0018",
+      "item_id": "o0018",
+      "title": "Humerus, Radius & Ulna Elbow Joint",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          6,
+          0,
+          0
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0018.svg",
+      "detail": {
+        "summary": "Trochlea and capitellum articulation, olecranon hook, radial head annular collar, and forearm shaft curvature.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0018.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0018/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0019",
+      "item_id": "o0019",
+      "title": "Pancreas, Spleen & Splenic Vessels",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -6,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0019.svg",
+      "detail": {
+        "summary": "Lobulated pancreatic head/body/tail nestled against the deep-crimson spleen with tortuous splenic artery and vein.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0019.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0019/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0020",
+      "item_id": "o0020",
+      "title": "Dental Arch & Molars Cross-Section",
+      "category": "anatomy",
+      "tier": "standard",
+      "points": 8,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -3.5999999999999996,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0020.svg",
+      "detail": {
+        "summary": "Maxillary and mandibular permanent dentition with realistic crown cusps, enamel gloss, dentin transition, and root bifurcations.",
+        "tier": "standard",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0020.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0020/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0021",
+      "item_id": "o0021",
+      "title": "Aortic Arch & Carotid Branching Tree",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.2,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0021.svg",
+      "detail": {
+        "summary": "Thick-walled elastic aorta giving rise to brachiocephalic, left common carotid, and left subclavian arterial trunks.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0021.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0021/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0022",
+      "item_id": "o0022",
+      "title": "Lumbar Spine & Sciatic Nerve Roots",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.2,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0022.svg",
+      "detail": {
+        "summary": "Five heavy lumbar vertebrae with intervertebral discs and emerging yellow-ivory spinal nerve roots forming the sacral plexus.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0022.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0022/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0023",
+      "item_id": "o0023",
+      "title": "Diaphragm Dome & Central Tendon",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          3.5999999999999996,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0023.svg",
+      "detail": {
+        "summary": "Musculotendinous respiratory dome with trefoil central tendon, esophageal hiatus, aortic opening, and costal insertions.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0023.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0023/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0024",
+      "item_id": "o0024",
+      "title": "Forearm Flexor & Extensor Musculature",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          6,
+          0,
+          2.4
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0024.svg",
+      "detail": {
+        "summary": "Layered striated muscle bellies transitioning into pale glistening aponeuroses and carpal tunnel flexor tendons.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0024.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0024/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0025",
+      "item_id": "o0025",
+      "title": "Facial Expression Muscle Mask",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -6,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0025.svg",
+      "detail": {
+        "summary": "Orbicularis oculi, zygomaticus major, masseter, temporalis, and orbicularis oris layered over facial bone contours.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0025.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0025/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0026",
+      "item_id": "o0026",
+      "title": "Biceps, Triceps & Brachialis Assembly",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -3.5999999999999996,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0026.svg",
+      "detail": {
+        "summary": "Upper-arm anterior and posterior muscle compartments with distinct long/short heads and realistic tendon insertions.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0026.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0026/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0027",
+      "item_id": "o0027",
+      "title": "Quadriceps & Hamstring Thigh Complex",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          -1.2,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0027.svg",
+      "detail": {
+        "summary": "Rectus femoris, vastus lateralis/medialis, sartorius strap, and posterior biceps femoris muscle architecture.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0027.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0027/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0028",
+      "item_id": "o0028",
+      "title": "Calf Gastrocnemius & Achilles Tendon",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          1.2,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0028.svg",
+      "detail": {
+        "summary": "Twin-headed gastrocnemius, underlying soleus, and thick fibrous calcaneal tendon inserting onto the heel bone.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0028.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0028/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0029",
+      "item_id": "o0029",
+      "title": "Spinal Cord Segment & Meninges",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          3.5999999999999996,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0029.svg",
+      "detail": {
+        "summary": "Cross-sectional spinal cord butterfly grey matter, dorsal/ventral rootlets, arachnoid mater, and tough dura sheath.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0029.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0029/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    },
+    {
+      "id": "o0030",
+      "item_id": "o0030",
+      "title": "Lymphatic Thoracic Duct & Node Cluster",
+      "category": "anatomy",
+      "tier": "showcase",
+      "points": 12,
+      "built": false,
+      "builder": null,
+      "arrivedAt": null,
+      "street_placement": {
+        "position": [
+          6,
+          0,
+          4.8
+        ],
+        "rotation_y_deg": 0
+      },
+      "footprint_m": [
+        1,
+        1
+      ],
+      "max_height_m": 1.1,
+      "envelope": {
+        "min": [
+          -0.6,
+          0,
+          -0.6
+        ],
+        "max": [
+          0.6,
+          1.4,
+          0.6
+        ]
+      },
+      "preview": "thumbs/slot-o0030.svg",
+      "detail": {
+        "summary": "Delicate beaded lymphatic vessels converging on cisterna chyli and axillary/cervical lymph node clusters.",
+        "tier": "showcase",
+        "effort": {
+          "minutes": 35,
+          "model": "standard",
+          "label": "standard effort",
+          "why": "Medical-reference Blender sculpt with realistic PBR textures."
+        },
+        "preview": "thumbs/o0030.svg",
+        "needs": [
+          "Embedded glTF 2.0 at parts/o0030/part.gltf + part.json (<= 2 MiB)",
+          "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+          "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+        ]
+      },
+      "part": null,
+      "geometry": null
+    }
+  ]
+}

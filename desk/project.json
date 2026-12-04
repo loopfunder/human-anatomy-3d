@@ -1,0 +1,54 @@
+{
+  "slug": "blender-10k",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "capability_rung": 1,
+  "licence": "Apache-2.0 (code), CC0-1.0 (objects)",
+  "slots": [
+    {
+      "pattern": "^parts/(?<item>o(?:000[1-9]|00[1-9][0-9]|0[1-9][0-9]{2}|[1-9][0-9]{3}|10000))/(?<rel>.+)$",
+      "item_id": "{item}",
+      "kind": "bundle",
+      "max_bytes": 2097152,
+      "max_files": 2,
+      "description": "One CC0 Blender 3D object bundle under parts/o0001/ through parts/o10000/ containing only part.gltf and part.json (2 UTF-8 files, at most 2 MiB total). Format: docs/FORMAT.md."
+    }
+  ],
+  "sandbox": {
+    "image": "docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "stage": "prop-part",
+    "timeout_seconds": 20,
+    "memory_mb": 512,
+    "cpus": 2,
+    "pids_limit": 64,
+    "max_output_bytes": 65536,
+    "max_verdict_bytes": 16384,
+    "tmpfs_mb": 64,
+    "command": [
+      "node",
+      "/work/base/tools/desk-check/sandbox-entry.mjs"
+    ]
+  },
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "vendor/**",
+    "thumbs/**",
+    "shots/**",
+    "index.html",
+    "parts/index.json",
+    "package.json",
+    "Dockerfile.sandbox",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-ASSETS",
+    ".gitignore"
+  ]
+}

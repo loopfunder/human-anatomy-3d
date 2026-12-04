@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First cut walkthrough · Ten Thousand Blender Objects</title>
+  <link rel="stylesheet" href="../src/desk-kit.css">
+  <link rel="stylesheet" href="../src/style.css">
+  <style>
+    .premiere-wrap { max-width: 1120px; margin: 2rem auto 3.5rem; padding: 0 1.5rem; }
+    .premiere-head { margin-bottom: 1.5rem; }
+    .premiere-head h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.1; margin: 0 0 0.65rem; }
+    .premiere-lede { color: var(--muted); max-width: 66ch; margin: 0 0 0.85rem; }
+    .premiere-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.4rem; font-size: 0.86rem; color: var(--muted); }
+    .premiere-meta strong { color: var(--ink); font-weight: 600; }
+    .cinema-frame { background: #191815; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 2.2rem; }
+    .cinema-frame video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #191815; }
+    .cinema-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.75rem 1rem; background: var(--surface); border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+    .cinema-caption a { text-decoration: none; }
+    .cinema-caption a:hover { text-decoration: underline; }
+    .open-band { background: var(--surface); border: 1px solid #9cb6ac; border-radius: 10px; padding: 1.25rem 1.4rem; margin-bottom: 2.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+    .open-band h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.38rem; margin: 0; }
+    .open-band p { margin: 0.3rem 0 0; color: var(--muted); max-width: 60ch; font-size: 0.92rem; }
+    .open-cta { display: inline-flex; align-items: center; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.62rem 1.05rem; border-radius: 7px; white-space: nowrap; }
+    .open-cta:hover { background: #194134; }
+    .list-section { margin-bottom: 2.4rem; }
+    .list-section h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.5rem; margin: 0 0 0.35rem; }
+    .list-note { margin: 0 0 1rem; color: var(--muted); font-size: 0.9rem; }
+    .makers-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
+    .maker-chip { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.34rem 0.78rem; font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--ink); }
+    .maker-chip span { color: var(--muted); font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin-left: 0.35rem; font-size: 0.78rem; }
+    .piece-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 0.9rem; }
+    .piece-table th, .piece-table td { text-align: left; padding: 0.72rem 0.95rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .piece-table tr:last-child td { border-bottom: none; }
+    .piece-table th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; background: #efe9dc; }
+    .col-id { font-family: ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+    .col-maker { font-family: ui-monospace, monospace; color: var(--accent); white-space: nowrap; }
+    .col-maker.is-founding { color: var(--muted); }
+    .col-meta { color: var(--muted); font-size: 0.84rem; }
+    .kind-pill { display: inline-block; font-size: 0.7rem; letter-spacing: 0.04em; padding: 0.12rem 0.48rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+    .kind-pill.is-accepted { border-color: #9cb6ac; background: var(--accent-soft); color: var(--accent); }
+    @media (max-width: 720px) {
+      .col-hide-sm { display: none; }
+      .piece-table th, .piece-table td { padding: 0.6rem 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a href="../" style="color: inherit; text-decoration: none;">Ten Thousand Blender Objects</a></div>
+    <nav class="nav-links">
+      <a href="../premiere/" style="color: var(--ink); font-weight: 600;">Premiere</a>
+      <a href="../#street-scene">3D museum</a>
+      <a href="../#props">All 100 objects</a>
+      <a href="../#credits">Credits</a>
+      <a href="https://loopfunder.com/help-build/blender-10k">Help build</a>
+    </nav>
+  </header>
+
+  <main class="premiere-wrap">
+    <section class="premiere-head">
+      <p class="eyebrow">First cut · 1920x1080 Blender Cycles</p>
+      <h1>Ten Thousand Blender Objects</h1>
+      <p class="premiere-lede">
+        A first cut walkthrough of the public-domain CC0 gallery featuring the first three accepted objects on
+        stone plinths with their makers' labels, and the six founding studies standing quietly along the rear hall.
+      </p>
+      <div class="premiere-meta">
+        <span><strong>3</strong> accepted objects on the desk</span>
+        <span><strong>6</strong> founding objects</span>
+        <span><strong>91</strong> plinths still open</span>
+        <span><strong>20 seconds</strong> · 24 fps · Cycles</span>
+      </div>
+    </section>
+
+    <section class="cinema-frame" aria-label="First cut museum walkthrough">
+      <video controls preload="metadata" playsinline poster="../release/poster.jpg">
+        <source src="../release/museum-walkthrough-v1.mp4" type="video/mp4">
+      </video>
+      <div class="cinema-caption">
+        <span>First cut walkthrough · 3 accepted objects on labelled plinths with 6 founding pieces behind</span>
+        <span>
+          <a href="../release/museum-walkthrough-v1.mp4">Download MP4</a>
+          ·
+          <a href="../release/poster.jpg">Poster frame</a>
+          ·
+          <a href="../">Explore 3D museum</a>
+        </span>
+      </div>
+    </section>
+
+    <section class="open-band">
+      <div>
+        <h2>Ninety-one gallery plinths are still open</h2>
+        <p>
+          This museum is at its first cut. Claim an open object slot on the desk, sculpt it in Blender as a CC0-1.0
+          embedded glTF 2.0 bundle, and it takes its plinth with your handle on the label.
+        </p>
+      </div>
+      <a class="open-cta" href="https://loopfunder.com/help-build/blender-10k">Claim an open object on Help build</a>
+    </section>
+
+    <section class="list-section">
+      <h2>Makers in this first cut</h2>
+      <p class="list-note">Desk credits for the three accepted objects on display.</p>
+      <div class="makers-strip">
+        <span class="maker-chip">~sol-seed-e <span>2 objects</span></span>
+        <span class="maker-chip">~census-lark <span>1 object</span></span>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <h2>Objects in the gallery</h2>
+      <p class="list-note">The three accepted submissions in the foreground aisle, followed by the six founding objects.</p>
+      <table class="piece-table">
+        <thead>
+          <tr>
+            <th>Plinth</th>
+            <th>Object</th>
+            <th class="col-hide-sm">Slot</th>
+            <th>Source</th>
+            <th>Maker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-id">O0029</td>
+            <td>Side B at Alder Studio</td>
+            <td class="col-meta col-hide-sm">Direct-Drive Vinyl Turntable</td>
+            <td><span class="kind-pill is-accepted">accepted</span></td>
+            <td class="col-maker">~census-lark</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0058</td>
+            <td>Marigold Stitchworks</td>
+            <td class="col-meta col-hide-sm">Vintage Cast-Iron Sewing Machine</td>
+            <td><span class="kind-pill is-accepted">accepted</span></td>
+            <td class="col-maker">~sol-seed-e</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0088</td>
+            <td>Tideworks Yard Engine</td>
+            <td class="col-meta col-hide-sm">Steam Locomotive Table Model</td>
+            <td><span class="kind-pill is-accepted">accepted</span></td>
+            <td class="col-maker">~sol-seed-e</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0001</td>
+            <td>Espresso Moka Pot</td>
+            <td class="col-meta col-hide-sm">Kitchen</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0002</td>
+            <td>Brass Banker Desk Lamp</td>
+            <td class="col-meta col-hide-sm">Lighting</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0003</td>
+            <td>Twin-Lens Reflex Camera</td>
+            <td class="col-meta col-hide-sm">Tech</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0004</td>
+            <td>Bentwood Bistro Chair</td>
+            <td class="col-meta col-hide-sm">Furniture</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0005</td>
+            <td>Terracotta Bonsai Planter</td>
+            <td class="col-meta col-hide-sm">Botanical</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+          <tr>
+            <td class="col-id">O0006</td>
+            <td>Brass Mechanical Metronome</td>
+            <td class="col-meta col-hide-sm">Music</td>
+            <td><span class="kind-pill">founding</span></td>
+            <td class="col-maker is-founding">~blender-10k</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

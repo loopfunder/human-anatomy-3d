@@ -1,0 +1,11 @@
+{
+  "slug": "blender-10k",
+  "title": "Ten Thousand Blender Objects",
+  "summary": "A public-domain CC0 museum of ten thousand everyday 3D objects sculpted in Blender as embedded glTF 2.0 bundles. Every accepted object passes deterministic geometry checks and joins the 3D gallery with its maker's handle on the plinth.",
+  "item_one": "object slot",
+  "item_many": "object slots",
+  "built_one": "object",
+  "built_many": "objects",
+  "whole_name": "3D object museum",
+  "site_label": "Explore the 3D museum"
+}

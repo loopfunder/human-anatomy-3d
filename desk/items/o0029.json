@@ -1,0 +1,69 @@
+{
+  "item_id": "o0029",
+  "title": "Spinal Cord Segment & Meninges",
+  "brief": "Spinal Cord Segment & Meninges (Open 3D Human Anatomy Atlas, CC0-1.0).\n\nCross-sectional spinal cord butterfly grey matter, dorsal/ventral rootlets, arachnoid mater, and tough dura sheath.\n\nArt direction: Medically accurate, realistic, non-pastel anatomical shading (natural ivory bone, deep arterial crimson, desaturated tissue tones) with baked PBR roughness/bump maps. Sculpt in Blender 4+ grounded at Y = 0 inside 1.2 x 1.2 x 1.4 m and export parts/o0029/part.gltf + part.json (<= 2 MiB) or stage a Rung 2 2K PBR .glb.",
+  "acceptance": "Pass tools/desk-check/local.mjs (2500..45000 tris, >= 2 PBR materials, grounded at Y = 0, CC0-1.0, zero external URIs) plus Modal L4 4-view Cycles visual jury (median >= 0.70).",
+  "slot_path": "parts/o0029",
+  "slot_kind": "bundle",
+  "check_kind": "auto",
+  "points": 12,
+  "depends_on": [],
+  "spec": {
+    "category": "anatomy",
+    "tier": "showcase",
+    "footprint_m": [
+      1,
+      1
+    ],
+    "max_height_m": 1.1,
+    "street_placement": {
+      "position": [
+        3.5999999999999996,
+        0,
+        4.8
+      ],
+      "rotation_y_deg": 0
+    },
+    "envelope": {
+      "min": [
+        -0.6,
+        0,
+        -0.6
+      ],
+      "max": [
+        0.6,
+        1.4,
+        0.6
+      ]
+    },
+    "limits": {
+      "max_files": 2,
+      "max_bytes": 2097152,
+      "max_vertices": 24000,
+      "min_triangles": 2500,
+      "max_triangles": 45000,
+      "min_parts": 3,
+      "min_materials": 2,
+      "min_surface_area_m2": 0.12,
+      "min_off_axis_area_share": 0.15,
+      "min_distinct_normals": 18,
+      "min_distance": 0.04
+    }
+  },
+  "detail": {
+    "summary": "Cross-sectional spinal cord butterfly grey matter, dorsal/ventral rootlets, arachnoid mater, and tough dura sheath.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 35,
+      "model": "standard",
+      "label": "standard effort",
+      "why": "Medical-reference Blender sculpt with realistic PBR textures."
+    },
+    "preview": "thumbs/o0029.svg",
+    "needs": [
+      "Embedded glTF 2.0 at parts/o0029/part.gltf + part.json (<= 2 MiB)",
+      "2,500–45,000 triangles, >= 2 realistic PBR materials, grounded at Y = 0",
+      "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
+    ]
+  }
+}
