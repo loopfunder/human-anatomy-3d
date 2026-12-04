@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Open 3D Human Anatomy Atlas: a CC0 public-domain 3D museum of everyday objects sculpted in Blender as embedded glTF 2.0 bundles.",
+  "description": "Open 3D Human Anatomy Atlas: a CC0 public-domain 3D medical atlas of assembled human anatomical structures sculpted in Blender as embedded glTF 2.0 bundles.",
   "scripts": {
     "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
     "check": "node tools/desk-check/local.mjs",

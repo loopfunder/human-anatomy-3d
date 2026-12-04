@@ -4,10 +4,33 @@
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
-    "built": 0,
-    "open": 30
+    "built": 3,
+    "open": 27
   },
-  "credits": [],
+  "credits": [
+    {
+      "handle": "~neon-anatomy-hero",
+      "props": [
+        {
+          "id": "o0001",
+          "title": "Human Cranium and Mandible"
+        },
+        {
+          "id": "o0002",
+          "title": "Four-Chambered Human Heart"
+        }
+      ]
+    },
+    {
+      "handle": "~neon-anatomy-v2",
+      "props": [
+        {
+          "id": "o0003",
+          "title": "Thoracic Ribcage and Sternum"
+        }
+      ]
+    }
+  ],
   "items": [
     {
       "id": "o0001",
@@ -16,9 +39,9 @@
       "category": "anatomy",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
-      "arrivedAt": null,
+      "built": true,
+      "builder": "~neon-anatomy-hero",
+      "arrivedAt": "2026-12-02T22:00:00Z",
       "street_placement": {
         "position": [
           -6,
@@ -44,7 +67,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/slot-o0001.svg",
+      "preview": "thumbs/o0001.svg",
       "detail": {
         "summary": "Anatomically proportioned ivory-bone skull with cranial sutures, zygomatic arches, nasal cavity, orbital rims, teeth arcades, and articulated mandible.",
         "tier": "starter",
@@ -61,8 +84,51 @@
           "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0001/part.gltf",
+        "metaUrl": "parts/o0001/part.json",
+        "title": "Human Cranium and Mandible",
+        "note": "Medically proportioned ivory-bone skull with cranial sutures, open zygomatic arches, recessed orbits, nasal septum, 28 teeth, and articulated mandible.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "c671d4e7d00fa2bcf140bb12b8b130d9a883de0d02cf1f7483119fff207c309d",
+        "total_bytes": 941507,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 16400,
+        "vertices": 9862,
+        "parts": 8,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.92,
+        "surface_area_m2": 3.189,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.956,
+        "distinct_normals": 2222,
+        "total_bytes": 941507,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.32827502489089966,
+            0,
+            -0.43247145414352417
+          ],
+          "max": [
+            0.32827502489089966,
+            0.9200000166893005,
+            0.43247145414352417
+          ],
+          "extent": [
+            0.6565500497817993,
+            0.9200000166893005,
+            0.8649429082870483
+          ]
+        },
+        "fingerprint_hash": "0d22c754ffec14061f48739b1eb5efa478a6153cd8a952bdc43d3c9e12d2ebae"
+      }
     },
     {
       "id": "o0002",
@@ -71,9 +137,9 @@
       "category": "anatomy",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
-      "arrivedAt": null,
+      "built": true,
+      "builder": "~neon-anatomy-hero",
+      "arrivedAt": "2026-12-02T22:05:00Z",
       "street_placement": {
         "position": [
           -3.5999999999999996,
@@ -99,7 +165,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/slot-o0002.svg",
+      "preview": "thumbs/o0002.svg",
       "detail": {
         "summary": "Realistic myocardium geometry with left/right atria and ventricles, ascending aorta arch, superior vena cava, pulmonary trunk, and coronary vessels.",
         "tier": "starter",
@@ -116,8 +182,51 @@
           "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0002/part.gltf",
+        "metaUrl": "parts/o0002/part.json",
+        "title": "Four-Chambered Human Heart",
+        "note": "Anatomically sculpted myocardium with four chambers, aortic arch and three trunks, pulmonary bifurcation, venae cavae, pulmonary veins, and coronary vessels.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "0080964aef7f97b5debeb071867b8a5e9f3b86356d3ef0a41bf5bc4bd6b0f80f",
+        "total_bytes": 1019232,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 16944,
+        "vertices": 11157,
+        "parts": 7,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.92,
+        "surface_area_m2": 3.206,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.9661,
+        "distinct_normals": 2184,
+        "total_bytes": 1019232,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.3407694101333618,
+            0,
+            -0.28881168365478516
+          ],
+          "max": [
+            0.3407694101333618,
+            0.9200000166893005,
+            0.28881168365478516
+          ],
+          "extent": [
+            0.6815388202667236,
+            0.9200000166893005,
+            0.5776233673095703
+          ]
+        },
+        "fingerprint_hash": "cd7cf4d1d3d0872eb4435d89b5616b76439a683321af7a19411002fe2351f1b9"
+      }
     },
     {
       "id": "o0003",
@@ -126,9 +235,9 @@
       "category": "anatomy",
       "tier": "starter",
       "points": 5,
-      "built": false,
-      "builder": null,
-      "arrivedAt": null,
+      "built": true,
+      "builder": "~neon-anatomy-v2",
+      "arrivedAt": "2026-12-02T22:10:00Z",
       "street_placement": {
         "position": [
           -1.2,
@@ -154,7 +263,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/slot-o0003.svg",
+      "preview": "thumbs/o0003.svg",
       "detail": {
         "summary": "Twelve paired curved costal arches, costal cartilage transitions, manubrium, sternal body, xiphoid process, and thoracic spine anchor.",
         "tier": "starter",
@@ -171,8 +280,51 @@
           "CC0-1.0 public domain dedication · Modal L4 Cycles visual jury verified"
         ]
       },
-      "part": null,
-      "geometry": null
+      "part": {
+        "gltfUrl": "parts/o0003/part.gltf",
+        "metaUrl": "parts/o0003/part.json",
+        "title": "Thoracic Ribcage and Sternum",
+        "note": "Anatomical thoracic cage with twelve paired curved ribs, hyaline costal cartilages, manubrium, sternal body, xiphoid process, and T1-T12 vertebral spine.",
+        "licence": "CC0-1.0",
+        "tool": "Blender",
+        "tool_version": "5.3.0",
+        "bundle_sha256": "db2ff402166e33d6e765a306a62d428f3f4463392f269a9d86a6cd8811ac9d31",
+        "total_bytes": 1199507,
+        "turntableUrl": null
+      },
+      "geometry": {
+        "triangles": 15872,
+        "vertices": 14954,
+        "parts": 6,
+        "materials": 5,
+        "textures": 15,
+        "height_m": 0.94,
+        "surface_area_m2": 3.357,
+        "degenerate_triangles": 0,
+        "degenerate_ratio": 0,
+        "off_axis_area_share": 0.8889,
+        "distinct_normals": 1951,
+        "total_bytes": 1199507,
+        "file_count": 2,
+        "bounds": {
+          "min": [
+            -0.4433651566505432,
+            0,
+            -0.39499422907829285
+          ],
+          "max": [
+            0.4433651566505432,
+            0.9399999976158142,
+            0.39499422907829285
+          ],
+          "extent": [
+            0.8867303133010864,
+            0.9399999976158142,
+            0.7899884581565857
+          ]
+        },
+        "fingerprint_hash": "36d9dd52ea7ca38b2bae399ad4ad762092ba249d49856d12726de2294ae29db8"
+      }
     },
     {
       "id": "o0004",

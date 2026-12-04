@@ -3,34 +3,44 @@
   <defs>
     <clipPath id="hdr"><rect x="10" y="6" width="162" height="22"/></clipPath>
     <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e4dccd" stroke-width="0.6"/>
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#1e2d3f" stroke-width="0.6"/>
     </pattern>
   </defs>
-  <rect width="240" height="175" rx="8" fill="#f5f1e8" stroke="#d8cfc0" stroke-width="1"/>
-  <rect x="12" y="34" width="216" height="112" rx="4" fill="url(#grid)"/>
+  <rect width="240" height="175" rx="8" fill="#0d1520" stroke="#24354a" stroke-width="1"/>
+  <rect x="12" y="34" width="216" height="112" rx="5" fill="#101b29"/>
+  <rect x="12" y="34" width="216" height="112" rx="5" fill="url(#grid)"/>
   <g clip-path="url(#hdr)">
-    <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#23201b">O0001 Espresso Moka Pot</text>
+    <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#f1f5f9">O0001 Human Cranium &amp; Mandible</text>
   </g>
-  <rect x="176" y="9" width="54" height="16" rx="8" fill="#2c6e5a"/>
-  <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.5" font-weight="600" fill="#ffffff">STARTER</text>
-  <line x1="12" y1="30" x2="228" y2="30" stroke="#dfd7c9" stroke-width="1"/>
-  <polygon points="81,144 159,144 151,136 89,136" fill="#ddd4c4" stroke="#9b8f7e" stroke-width="1"/>
-  <line x1="18" y1="144" x2="222" y2="144" stroke="#8c8172" stroke-width="1.2"/>
-  <line x1="120" y1="38" x2="120" y2="136" stroke="#2c6e5a" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <rect x="93" y="90" width="54" height="46" rx="4" fill="none" stroke="#2c6e5a" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="3 3"/>
-  <ellipse cx="120" cy="124" rx="28" ry="18" fill="#e8f3ee" stroke="#2c6e5a" stroke-width="1.4"/>
-      <rect x="92" y="108" width="56" height="18" rx="4" fill="#e8f3ee" stroke="#2c6e5a" stroke-width="1.4"/>
-      <path d="M86,114h6M148,114h6" stroke="#2c6e5a" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M94,108q26,-14 52,0Z" fill="#fffdf8" stroke="#2c6e5a" stroke-width="1.3"/>
-      <circle cx="120" cy="99" r="3.5" fill="#2c6e5a" fill-opacity="0.4" stroke="#2c6e5a" stroke-width="1.1"/>
-  <g stroke="#6c6255" stroke-width="0.8">
-    <line x1="79" y1="90" x2="79" y2="136"/>
-    <line x1="76" y1="90" x2="82" y2="90"/>
-    <line x1="76" y1="136" x2="82" y2="136"/>
+  <rect x="176" y="9" width="54" height="16" rx="8" fill="#0f766e"/>
+  <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.3" font-weight="600" fill="#ffffff">STARTER</text>
+  <line x1="12" y1="30" x2="228" y2="30" stroke="#1e2d3f" stroke-width="1"/>
+
+  <!-- Standing 1.75m anatomical locator silhouette -->
+  <g stroke="#38bdf8" stroke-opacity="0.45" fill="#38bdf8" fill-opacity="0.08" stroke-width="1">
+    <ellipse cx="46" cy="50" rx="5.5" ry="7"/>
+    <path d="M36,61 Q46,57 56,61 L59,88 L54,94 L53,136 L48,136 L47,102 L45,102 L44,136 L39,136 L38,94 L33,88 Z"/>
+    <line x1="34" y1="63" x2="28" y2="95" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="58" y1="63" x2="64" y2="95" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-  <text x="73" y="116" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.1" fill="#5e564a">1.2m</text>
-  <text x="18" y="46" font-family="ui-monospace,monospace" font-size="6.8" fill="#6f6659">KITCHEN</text>
-  <text x="218" y="46" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#6f6659">1.2k–8k tris</text>
-  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.6" fill="#5e564a">0.8×0.8m · H ≤ 1.2m</text>
-  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.6" font-weight="600" fill="#2c6e5a">PLACED</text>
+  <!-- Anatomical position crosshair -->
+  <line x1="20" y1="52" x2="76" y2="52" stroke="#e2d4b7" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <circle cx="46" cy="52" r="5.5" fill="none" stroke="#e2d4b7" stroke-width="1.1"/>
+  <circle cx="46" cy="52" r="2.2" fill="#e2d4b7"/>
+  <line x1="82" y1="40" x2="82" y2="140" stroke="#1e2d3f" stroke-width="1"/>
+
+  <!-- Organ / system diagram -->
+  <circle cx="148" cy="92" r="38" fill="none" stroke="#e2d4b7" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <g fill="none" stroke="#e2d4b7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M126,96 C122,68 174,68 170,96 L163,108 L160,119 L136,119 L133,108 Z" fill="#e2d4b7" fill-opacity="0.1"/>
+      <ellipse cx="139" cy="90" rx="5.5" ry="4.5" fill="#0d1520"/>
+      <ellipse cx="157" cy="90" rx="5.5" ry="4.5" fill="#0d1520"/>
+      <path d="M148,95 L144.5,103 L151.5,103 Z"/>
+      <path d="M138,111 H158 M143,109 V114 M148,109 V114 M153,109 V114"/>
+    </g>
+
+  <text x="90" y="46" font-family="ui-monospace,monospace" font-size="6.8" fill="#e2d4b7">SKELETAL</text>
+  <text x="220" y="46" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#94a3b8">2.5k–45k tris</text>
+  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.3" fill="#94a3b8">Y=1.60m · Cranial Vault &amp; Jaw</text>
+  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="600" fill="#2dd4bf">ASSEMBLED</text>
 </svg>

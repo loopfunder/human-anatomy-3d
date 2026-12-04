@@ -1,4 +1,4 @@
-// Project-owned registry formatter for Ten Thousand Blender Objects.
+// Project-owned registry formatter for Open 3D Human Anatomy Atlas.
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,166 +6,174 @@ import { fileURLToPath } from 'node:url';
 import { computeBundleDigest, decodeUtf8, loadProject, readBaseJson } from '../desk-check/lib/common.mjs';
 import { verifyPartBundle } from '../desk-check/prop-part.mjs';
 import { addedCredit, credit } from './history.mjs';
+import { BODY_HEIGHT_M, SYSTEM_META, getPlacement } from '../../src/anatomy-map.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const PARTS_DIR = join(ROOT, 'parts');
 const INDEX_PATH = join(PARTS_DIR, 'index.json');
 const THUMBS_DIR = join(ROOT, 'thumbs');
-const SEED_AUTHOR = '~blender-10k';
+const SEED_AUTHOR = '~human-anatomy-3d';
 
 const SEED_ARRIVALS = {
   o0001: '2026-12-02T22:00:00Z',
   o0002: '2026-12-02T22:05:00Z',
   o0003: '2026-12-02T22:10:00Z',
-  o0004: '2026-12-02T22:15:00Z',
-  o0005: '2026-12-02T22:20:00Z',
-  o0006: '2026-12-02T22:25:00Z',
 };
 
-const TIER_PAL = {
-  starter: { stroke: '#2c6e5a', fill: '#e8f3ee', badge: '#2c6e5a' },
-  standard: { stroke: '#9b5c22', fill: '#faf0e3', badge: '#9b5c22' },
-  showcase: { stroke: '#6f3255', fill: '#f6ebf1', badge: '#6f3255' },
+const TIER_BADGE = {
+  starter: '#0f766e',
+  standard: '#b45309',
+  showcase: '#7e22ce',
 };
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function objectElevationSketch(item, pal, bx, by, bw, bh, baseY) {
-  const s = `${item.title} ${item.spec?.category || ''}`.toLowerCase();
-  const st = pal.stroke;
-  const fl = pal.fill;
-  const cx = 120;
-  const cy = Math.round(by + bh / 2);
+function anatomyDiagramGlyph(title, stroke) {
+  const s = title.toLowerCase();
+  const cx = 148;
+  const cy = 92;
 
-  // 1. Pot / Dutch Oven / Saucepan / Bowl / Mortar
-  if (/dutch oven|saucepan|pot|bowl|mortar|pan/.test(s)) {
-    return `<ellipse cx="${cx}" cy="${baseY - 12}" rx="28" ry="18" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <rect x="${cx - 28}" y="${baseY - 28}" width="56" height="18" rx="4" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <path d="M${cx - 34},${baseY - 22}h6M${cx + 28},${baseY - 22}h6" stroke="${st}" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M${cx - 26},${baseY - 28}q26,-14 52,0Z" fill="#fffdf8" stroke="${st}" stroke-width="1.3"/>
-      <circle cx="${cx}" cy="${baseY - 37}" r="3.5" fill="${st}" fill-opacity="0.4" stroke="${st}" stroke-width="1.1"/>`;
+  // Skull / cranium / dental / facial
+  if (/cranium|skull|mandible|dental|facial/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M${cx - 22},${cy + 4} C${cx - 26},${cy - 24} ${cx + 26},${cy - 24} ${cx + 22},${cy + 4} L${cx + 15},${cy + 16} L${cx + 12},${cy + 27} L${cx - 12},${cy + 27} L${cx - 15},${cy + 16} Z" fill="${stroke}" fill-opacity="0.1"/>
+      <ellipse cx="${cx - 9}" cy="${cy - 2}" rx="5.5" ry="4.5" fill="#0d1520"/>
+      <ellipse cx="${cx + 9}" cy="${cy - 2}" rx="5.5" ry="4.5" fill="#0d1520"/>
+      <path d="M${cx},${cy + 3} L${cx - 3.5},${cy + 11} L${cx + 3.5},${cy + 11} Z"/>
+      <path d="M${cx - 10},${cy + 19} H${cx + 10} M${cx - 5},${cy + 17} V${cy + 22} M${cx},${cy + 17} V${cy + 22} M${cx + 5},${cy + 17} V${cy + 22}"/>
+    </g>`;
   }
-  // 2. Kettle / Teapot / Carafe / French Press / Pitcher / Coffee / Espresso
-  if (/kettle|teapot|carafe|french press|espresso|pitcher|jug|juicer|jar/.test(s)) {
-    return `<path d="M${cx - 20},${baseY}L${cx - 16},${baseY - 36}h32L${cx + 20},${baseY}Z" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <path d="M${cx + 17},${baseY - 30}q14,0 14,12t-12,12" fill="none" stroke="${st}" stroke-width="2"/>
-      <path d="M${cx - 17},${baseY - 12}q-16,-6 -14,-24" fill="none" stroke="${st}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M${cx - 16},${baseY - 36}q16,-10 32,0Z" fill="#fffdf8" stroke="${st}" stroke-width="1.2"/>
-      <circle cx="${cx}" cy="${baseY - 43}" r="3" fill="${st}"/>`;
+  // Heart / aorta / cardiovascular
+  if (/heart|aortic|cardiac/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M${cx - 6},${cy - 18} C${cx - 6},${cy - 30} ${cx + 10},${cy - 30} ${cx + 10},${cy - 16} V${cy - 6}"/>
+      <path d="M${cx - 15},${cy - 24} V${cy - 10} M${cx + 2},${cy - 29} V${cy - 34} M${cx + 7},${cy - 27} V${cy - 32}"/>
+      <path d="M${cx - 18},${cy - 4} C${cx - 24},${cy - 18} ${cx - 4},${cy - 20} ${cx + 2},${cy - 8} C${cx + 14},${cy - 18} ${cx + 26},${cy - 4} ${cx + 16},${cy + 12} C${cx + 9},${cy + 23} ${cx + 4},${cy + 27} ${cx + 2},${cy + 28} C${cx - 8},${cy + 22} ${cx - 16},${cy + 10} ${cx - 18},${cy - 4} Z" fill="${stroke}" fill-opacity="0.14"/>
+      <path d="M${cx - 2},${cy - 6} Q${cx + 4},${cy + 6} ${cx + 2},${cy + 22}" stroke-dasharray="2 2"/>
+    </g>`;
   }
-  // 3. Lamp / Lantern / Candlestick / Chandelier
-  if (/lamp|lantern|candle|chandelier|sconce|lighting/.test(s)) {
-    return `<polygon points="${cx - 14},${baseY} ${cx + 14},${baseY} ${cx + 8},${baseY - 8} ${cx - 8},${baseY - 8}" fill="${st}" fill-opacity="0.28" stroke="${st}" stroke-width="1.2"/>
-      <line x1="${cx}" y1="${baseY - 8}" x2="${cx}" y2="${baseY - 40}" stroke="${st}" stroke-width="2.2"/>
-      <polygon points="${cx - 26},${baseY - 36} ${cx + 26},${baseY - 36} ${cx + 14},${baseY - 62} ${cx - 14},${baseY - 62}" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <line x1="${cx - 10}" y1="${baseY - 36}" x2="${cx - 6}" y2="${baseY - 62}" stroke="${st}" stroke-width="0.8" opacity="0.5"/>
-      <line x1="${cx + 10}" y1="${baseY - 36}" x2="${cx + 6}" y2="${baseY - 62}" stroke="${st}" stroke-width="0.8" opacity="0.5"/>`;
+  // Ribcage / sternum / diaphragm
+  if (/ribcage|sternum|thoracic|diaphragm/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round">
+      <line x1="${cx}" y1="${cy - 28}" x2="${cx}" y2="${cy + 14}" stroke-width="3.2" stroke-opacity="0.85"/>
+      <path d="M${cx - 3},${cy - 22} C${cx - 24},${cy - 22} ${cx - 26},${cy - 12} ${cx - 4},${cy - 12}"/>
+      <path d="M${cx + 3},${cy - 22} C${cx + 24},${cy - 22} ${cx + 26},${cy - 12} ${cx + 4},${cy - 12}"/>
+      <path d="M${cx - 3},${cy - 11} C${cx - 30},${cy - 11} ${cx - 32},${cy + 1} ${cx - 4},${cy + 1}"/>
+      <path d="M${cx + 3},${cy - 11} C${cx + 30},${cy - 11} ${cx + 32},${cy + 1} ${cx + 4},${cy + 1}"/>
+      <path d="M${cx - 3},${cy + 1} C${cx - 32},${cy + 2} ${cx - 30},${cy + 14} ${cx - 6},${cy + 14}"/>
+      <path d="M${cx + 3},${cy + 1} C${cx + 32},${cy + 2} ${cx + 30},${cy + 14} ${cx + 6},${cy + 14}"/>
+      <path d="M${cx - 24},${cy + 22} Q${cx},${cy + 14} ${cx + 24},${cy + 22}" stroke-dasharray="3 2"/>
+    </g>`;
   }
-  // 4. Chair / Stool / Armchair / Bench / Table / Desk / Furniture
-  if (/chair|stool|bench|table|desk|shelf|furniture/.test(s)) {
-    return `<rect x="${cx - 22}" y="${baseY - 58}" width="44" height="24" rx="4" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <line x1="${cx - 10}" y1="${baseY - 58}" x2="${cx - 10}" y2="${baseY - 34}" stroke="${st}" stroke-width="1.1"/>
-      <line x1="${cx}" y1="${baseY - 58}" x2="${cx}" y2="${baseY - 34}" stroke="${st}" stroke-width="1.1"/>
-      <line x1="${cx + 10}" y1="${baseY - 58}" x2="${cx + 10}" y2="${baseY - 34}" stroke="${st}" stroke-width="1.1"/>
-      <rect x="${cx - 26}" y="${baseY - 34}" width="52" height="7" rx="2" fill="#fffdf8" stroke="${st}" stroke-width="1.4"/>
-      <line x1="${cx - 20}" y1="${baseY - 27}" x2="${cx - 24}" y2="${baseY}" stroke="${st}" stroke-width="2.2"/>
-      <line x1="${cx + 20}" y1="${baseY - 27}" x2="${cx + 24}" y2="${baseY}" stroke="${st}" stroke-width="2.2"/>
-      <line x1="${cx - 21}" y1="${baseY - 12}" x2="${cx + 21}" y2="${baseY - 12}" stroke="${st}" stroke-width="1.2"/>`;
+  // Lungs / bronchial / larynx
+  if (/lung|bronch|larynx/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M${cx},${cy - 30} V${cy - 12} M${cx},${cy - 14} L${cx - 12},${cy - 4} M${cx},${cy - 14} L${cx + 12},${cy - 4}"/>
+      <path d="M${cx - 5},${cy - 14} C${cx - 24},${cy - 12} ${cx - 30},${cy + 14} ${cx - 22},${cy + 26} C${cx - 14},${cy + 28} ${cx - 5},${cy + 20} ${cx - 5},${cy + 8} Z" fill="${stroke}" fill-opacity="0.12"/>
+      <path d="M${cx + 5},${cy - 14} C${cx + 24},${cy - 12} ${cx + 30},${cy + 14} ${cx + 22},${cy + 26} C${cx + 14},${cy + 28} ${cx + 5},${cy + 20} ${cx + 5},${cy + 8} Z" fill="${stroke}" fill-opacity="0.12"/>
+    </g>`;
   }
-  // 5. Telescope / Microscope / Camera / Binoculars / Projector
-  if (/telescope|microscope|camera|projector|binoculars|lens/.test(s)) {
-    return `<line x1="${cx}" y1="${baseY - 30}" x2="${cx - 22}" y2="${baseY}" stroke="${st}" stroke-width="1.8"/>
-      <line x1="${cx}" y1="${baseY - 30}" x2="${cx + 22}" y2="${baseY}" stroke="${st}" stroke-width="1.8"/>
-      <line x1="${cx}" y1="${baseY - 30}" x2="${cx}" y2="${baseY}" stroke="${st}" stroke-width="1.4"/>
-      <path d="M${cx - 28},${baseY - 40} L${cx + 26},${baseY - 58} L${cx + 30},${baseY - 46} L${cx - 24},${baseY - 30} Z" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <circle cx="${cx}" cy="${baseY - 34}" r="4.5" fill="#fffdf8" stroke="${st}" stroke-width="1.2"/>`;
+  // Brain / nervous / eye / ear / spinal cord
+  if (/brain|cerebellum|eye|ear|spinal|lumbar/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.45" stroke-linecap="round">
+      <path d="M${cx - 24},${cy + 2} C${cx - 28},${cy - 22} ${cx - 2},${cy - 28} ${cx},${cy - 12} C${cx + 2},${cy - 28} ${cx + 28},${cy - 22} ${cx + 24},${cy + 2} C${cx + 22},${cy + 18} ${cx + 4},${cy + 20} ${cx},${cy + 10} C${cx - 4},${cy + 20} ${cx - 22},${cy + 18} ${cx - 24},${cy + 2} Z" fill="${stroke}" fill-opacity="0.12"/>
+      <path d="M${cx - 16},${cy - 8} Q${cx - 8},${cy - 14} ${cx - 5},${cy - 4} M${cx + 16},${cy - 8} Q${cx + 8},${cy - 14} ${cx + 5},${cy - 4} M${cx - 14},${cy + 6} Q${cx - 6},${cy + 2} ${cx - 4},${cy + 10} M${cx + 14},${cy + 6} Q${cx + 6},${cy + 2} ${cx + 4},${cy + 10}"/>
+      <path d="M${cx - 4},${cy + 15} V${cy + 28} M${cx + 4},${cy + 15} V${cy + 28}"/>
+    </g>`;
   }
-  // 6. Turntable / Typewriter / Oscilloscope / Radio / Clock / Tech
-  if (/turntable|typewriter|oscilloscope|radio|clock|compass|microphone|headphone|mixer|sewing|tech/.test(s)) {
-    return `<rect x="${cx - 34}" y="${baseY - 42}" width="68" height="42" rx="5" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <circle cx="${cx - 12}" cy="${baseY - 21}" r="13" fill="#fffdf8" stroke="${st}" stroke-width="1.3"/>
-      <circle cx="${cx - 12}" cy="${baseY - 21}" r="4" fill="${st}" fill-opacity="0.3"/>
-      <rect x="${cx + 8}" y="${baseY - 32}" width="18" height="12" rx="2" fill="#fffdf8" stroke="${st}" stroke-width="1.1"/>
-      <circle cx="${cx + 12}" cy="${baseY - 12}" r="3.2" fill="${st}" fill-opacity="0.35"/>
-      <circle cx="${cx + 22}" cy="${baseY - 12}" r="3.2" fill="${st}" fill-opacity="0.35"/>`;
+  // Spine / vertebral
+  if (/vertebra|spine/.test(s)) {
+    return `<g fill="${stroke}" fill-opacity="0.14" stroke="${stroke}" stroke-width="1.35">
+      <rect x="${cx - 11}" y="${cy - 28}" width="22" height="9" rx="3"/>
+      <rect x="${cx - 12}" y="${cy - 15}" width="24" height="9" rx="3"/>
+      <rect x="${cx - 13}" y="${cy - 2}" width="26" height="10" rx="3"/>
+      <rect x="${cx - 14}" y="${cy + 12}" width="28" height="10" rx="3"/>
+      <line x1="${cx}" y1="${cy - 32}" x2="${cx}" y2="${cy + 28}" stroke-dasharray="2 3"/>
+    </g>`;
   }
-  // 7. Musical instruments (guitar, violin, trumpet, drum, gramophone, piano)
-  if (/guitar|violin|cello|trumpet|gramophone|piano|drum|music|metronome/.test(s)) {
-    return `<ellipse cx="${cx}" cy="${baseY - 16}" rx="18" ry="15" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <ellipse cx="${cx}" cy="${baseY - 36}" rx="12" ry="11" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <rect x="${cx - 3}" y="${baseY - 72}" width="6" height="32" fill="#fffdf8" stroke="${st}" stroke-width="1.2"/>
-      <circle cx="${cx}" cy="${baseY - 24}" r="4.5" fill="#fffdf8" stroke="${st}" stroke-width="1.1"/>
-      <line x1="${cx}" y1="${baseY - 72}" x2="${cx}" y2="${baseY - 12}" stroke="${st}" stroke-width="0.9"/>`;
+  // Pelvis / sacrum
+  if (/pelvi|sacrum/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M${cx - 6},${cy - 16} C${cx - 28},${cy - 22} ${cx - 32},${cy + 2} ${cx - 18},${cy + 18} C${cx - 10},${cy + 24} ${cx - 3},${cy + 16} ${cx},${cy + 12} C${cx + 3},${cy + 16} ${cx + 10},${cy + 24} ${cx + 18},${cy + 18} C${cx + 32},${cy + 2} ${cx + 28},${cy - 22} ${cx + 6},${cy - 16} Z" fill="${stroke}" fill-opacity="0.12"/>
+      <polygon points="${cx - 7},${cy - 14} ${cx + 7},${cy - 14} ${cx},${cy + 6}" fill="${stroke}" fill-opacity="0.22"/>
+    </g>`;
   }
-  // 8. Vehicles / Locomotive / Bicycle / Ship / Boat / Cart
-  if (/bicycle|locomotive|train|ship|boat|car|trolley|wagon|vehicle/.test(s)) {
-    return `<rect x="${cx - 32}" y="${baseY - 36}" width="64" height="22" rx="5" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <rect x="${cx - 16}" y="${baseY - 50}" width="32" height="16" rx="3" fill="#fffdf8" stroke="${st}" stroke-width="1.3"/>
-      <circle cx="${cx - 20}" cy="${baseY - 10}" r="10" fill="#fffdf8" stroke="${st}" stroke-width="1.6"/>
-      <circle cx="${cx + 20}" cy="${baseY - 10}" r="10" fill="#fffdf8" stroke="${st}" stroke-width="1.6"/>
-      <circle cx="${cx - 20}" cy="${baseY - 10}" r="3" fill="${st}"/><circle cx="${cx + 20}" cy="${baseY - 10}" r="3" fill="${st}"/>`;
+  // Viscera: liver / stomach / kidney / pancreas / spleen
+  if (/liver|stomach|kidney|pancreas|spleen/.test(s)) {
+    return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round">
+      <path d="M${cx - 22},${cy + 14} C${cx - 28},${cy - 14} ${cx - 4},${cy - 24} ${cx + 22},${cy - 12} C${cx + 26},${cy + 4} ${cx + 12},${cy + 20} ${cx - 6},${cy + 18} Z" fill="${stroke}" fill-opacity="0.13"/>
+      <path d="M${cx - 8},${cy - 8} Q${cx + 6},${cy - 2} ${cx + 4},${cy + 14}" stroke-dasharray="3 2"/>
+      <circle cx="${cx + 8}" cy="${cy + 4}" r="5" fill="${stroke}" fill-opacity="0.2"/>
+    </g>`;
   }
-  // 9. Planter / Bonsai / Vase / Terrarium / Nature
-  if (/bonsai|planter|vase|terrarium|plant|urn|flower/.test(s)) {
-    return `<polygon points="${cx - 22},${baseY} ${cx + 22},${baseY} ${cx + 28},${baseY - 18} ${cx - 28},${baseY - 18}" fill="${fl}" stroke="${st}" stroke-width="1.4"/>
-      <path d="M${cx},${baseY - 18} Q${cx - 8},${baseY - 34} ${cx + 4},${baseY - 46}" fill="none" stroke="${st}" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="${cx - 10}" cy="${baseY - 42}" r="10" fill="${st}" fill-opacity="0.22" stroke="${st}" stroke-width="1.1"/>
-      <circle cx="${cx + 10}" cy="${baseY - 48}" r="12" fill="${st}" fill-opacity="0.26" stroke="${st}" stroke-width="1.1"/>
-      <circle cx="${cx}" cy="${baseY - 56}" r="9" fill="${st}" fill-opacity="0.2" stroke="${st}" stroke-width="1.1"/>`;
-  }
-  // 10. Tools / Workshop / Anvil / Vise / Mill / Press / Globe / Default sculpted silhouette
-  return `<polygon points="${cx - 24},${baseY} ${cx + 24},${baseY} ${cx + 16},${baseY - 14} ${cx - 16},${baseY - 14}" fill="${fl}" stroke="${st}" stroke-width="1.3"/>
-    <rect x="${cx - 14}" y="${baseY - 44}" width="28" height="30" rx="5" fill="#fffdf8" stroke="${st}" stroke-width="1.4"/>
-    <circle cx="${cx}" cy="${baseY - 29}" r="8" fill="${fl}" stroke="${st}" stroke-width="1.2"/>
-    <path d="M${cx - 20},${baseY - 44}h40l-6,-10h-28Z" fill="${st}" fill-opacity="0.2" stroke="${st}" stroke-width="1.2"/>`;
+  // Default anatomical limb / bone / muscle / lymphatic structure
+  return `<g fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round">
+    <path d="M${cx - 8},${cy - 26} C${cx - 14},${cy - 10} ${cx - 14},${cy + 10} ${cx - 8},${cy + 26}" />
+    <path d="M${cx + 8},${cy - 26} C${cx + 14},${cy - 10} ${cx + 14},${cy + 10} ${cx + 8},${cy + 26}" />
+    <ellipse cx="${cx}" cy="${cy - 24}" rx="10" ry="6" fill="${stroke}" fill-opacity="0.15"/>
+    <ellipse cx="${cx}" cy="${cy + 24}" rx="10" ry="6" fill="${stroke}" fill-opacity="0.15"/>
+    <line x1="${cx}" y1="${cy - 18}" x2="${cx}" y2="${cy + 18}" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+  </g>`;
 }
 
 function renderThumbSvg(item, built) {
+  const id = item.item_id;
   const tier = item.spec.tier;
-  const pal = TIER_PAL[tier] ?? TIER_PAL.starter;
-  const [fw, fd] = item.spec.footprint_m;
-  const mh = item.spec.max_height_m;
-  const shortTitle = item.title.length > 23 ? `${item.title.slice(0, 22)}…` : item.title;
-  const bw = Math.max(54, Math.min(124, Math.round(fw * 44)));
-  const bh = Math.max(46, Math.min(86, Math.round(mh * 34)));
-  const bx = Math.round(120 - bw / 2);
-  const baseY = 136;
-  const by = baseY - bh;
-  const triHint = tier === 'showcase' ? '12k–45k tris' : tier === 'standard' ? '4.5k–24k tris' : '1.2k–8k tris';
-  const sketch = objectElevationSketch(item, pal, bx, by, bw, bh, baseY);
+  const placement = getPlacement(id);
+  const sys = SYSTEM_META[placement.system] ?? SYSTEM_META.organs;
+  const badgeColor = TIER_BADGE[tier] ?? TIER_BADGE.starter;
+  const stroke = sys.colorHex;
+  const shortTitle = item.title.length > 24 ? `${item.title.slice(0, 23)}…` : item.title;
+  const triHint = tier === 'showcase' ? '12k–45k tris' : tier === 'standard' ? '4.5k–24k tris' : '2.5k–45k tris';
+
+  // Map true anatomical elevation (0..1.75m) onto the miniature body silhouette (y=138..44)
+  const normY = Math.max(0, Math.min(1, placement.pos[1] / BODY_HEIGHT_M));
+  const pinY = Math.round(138 - normY * 94);
+  const pinX = Math.round(46 + placement.pos[0] * 48);
+
+  const glyph = anatomyDiagramGlyph(item.title, stroke);
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 175" width="240" height="175">
   <defs>
     <clipPath id="hdr"><rect x="10" y="6" width="162" height="22"/></clipPath>
     <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
-      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#e4dccd" stroke-width="0.6"/>
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#1e2d3f" stroke-width="0.6"/>
     </pattern>
   </defs>
-  <rect width="240" height="175" rx="8" fill="#f5f1e8" stroke="#d8cfc0" stroke-width="1"/>
-  <rect x="12" y="34" width="216" height="112" rx="4" fill="url(#grid)"/>
+  <rect width="240" height="175" rx="8" fill="#0d1520" stroke="#24354a" stroke-width="1"/>
+  <rect x="12" y="34" width="216" height="112" rx="5" fill="#101b29"/>
+  <rect x="12" y="34" width="216" height="112" rx="5" fill="url(#grid)"/>
   <g clip-path="url(#hdr)">
-    <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#23201b">${esc(item.item_id.toUpperCase())} ${esc(shortTitle)}</text>
+    <text x="12" y="21" font-family="ui-sans-serif,system-ui,sans-serif" font-size="8.6" font-weight="600" fill="#f1f5f9">${esc(id.toUpperCase())} ${esc(shortTitle)}</text>
   </g>
-  <rect x="176" y="9" width="54" height="16" rx="8" fill="${pal.badge}"/>
-  <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.5" font-weight="600" fill="#ffffff">${esc(tier.toUpperCase())}</text>
-  <line x1="12" y1="30" x2="228" y2="30" stroke="#dfd7c9" stroke-width="1"/>
-  <polygon points="${bx - 12},${baseY + 8} ${bx + bw + 12},${baseY + 8} ${bx + bw + 4},${baseY} ${bx - 4},${baseY}" fill="#ddd4c4" stroke="#9b8f7e" stroke-width="1"/>
-  <line x1="18" y1="${baseY + 8}" x2="222" y2="${baseY + 8}" stroke="#8c8172" stroke-width="1.2"/>
-  <line x1="120" y1="38" x2="120" y2="${baseY}" stroke="${pal.stroke}" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="none" stroke="${pal.stroke}" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="3 3"/>
-  ${sketch}
-  <g stroke="#6c6255" stroke-width="0.8">
-    <line x1="${bx - 14}" y1="${by}" x2="${bx - 14}" y2="${baseY}"/>
-    <line x1="${bx - 17}" y1="${by}" x2="${bx - 11}" y2="${by}"/>
-    <line x1="${bx - 17}" y1="${baseY}" x2="${bx - 11}" y2="${baseY}"/>
+  <rect x="176" y="9" width="54" height="16" rx="8" fill="${badgeColor}"/>
+  <text x="203" y="20" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="7.3" font-weight="600" fill="#ffffff">${esc(tier.toUpperCase())}</text>
+  <line x1="12" y1="30" x2="228" y2="30" stroke="#1e2d3f" stroke-width="1"/>
+
+  <!-- Standing 1.75m anatomical locator silhouette -->
+  <g stroke="#38bdf8" stroke-opacity="0.45" fill="#38bdf8" fill-opacity="0.08" stroke-width="1">
+    <ellipse cx="46" cy="50" rx="5.5" ry="7"/>
+    <path d="M36,61 Q46,57 56,61 L59,88 L54,94 L53,136 L48,136 L47,102 L45,102 L44,136 L39,136 L38,94 L33,88 Z"/>
+    <line x1="34" y1="63" x2="28" y2="95" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="58" y1="63" x2="64" y2="95" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-  <text x="${bx - 20}" y="${Math.round(by + bh / 2 + 3)}" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.1" fill="#5e564a">${mh}m</text>
-  <text x="18" y="46" font-family="ui-monospace,monospace" font-size="6.8" fill="#6f6659">${esc(item.spec.category.toUpperCase())}</text>
-  <text x="218" y="46" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#6f6659">${esc(triHint)}</text>
-  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.6" fill="#5e564a">${fw}×${fd}m · H ≤ ${mh}m</text>
-  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.6" font-weight="600" fill="${pal.badge}">${built ? 'PLACED' : 'OPEN'}</text>
+  <!-- Anatomical position crosshair -->
+  <line x1="20" y1="${pinY}" x2="76" y2="${pinY}" stroke="${stroke}" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="2 2"/>
+  <circle cx="${pinX}" cy="${pinY}" r="5.5" fill="none" stroke="${stroke}" stroke-width="1.1"/>
+  <circle cx="${pinX}" cy="${pinY}" r="2.2" fill="${stroke}"/>
+  <line x1="82" y1="40" x2="82" y2="140" stroke="#1e2d3f" stroke-width="1"/>
+
+  <!-- Organ / system diagram -->
+  <circle cx="148" cy="92" r="38" fill="none" stroke="${stroke}" stroke-opacity="0.18" stroke-width="0.9" stroke-dasharray="3 3"/>
+  ${glyph}
+
+  <text x="90" y="46" font-family="ui-monospace,monospace" font-size="6.8" fill="${stroke}">${esc(sys.label.toUpperCase())}</text>
+  <text x="220" y="46" text-anchor="end" font-family="ui-monospace,monospace" font-size="6.8" fill="#94a3b8">${esc(triHint)}</text>
+  <text x="12" y="162" font-family="ui-monospace,monospace" font-size="7.3" fill="#94a3b8">Y=${placement.pos[1].toFixed(2)}m · ${esc(placement.regionLabel)}</text>
+  <text x="228" y="162" text-anchor="end" font-family="ui-monospace,monospace" font-size="7.4" font-weight="600" fill="${built ? '#2dd4bf' : stroke}">${built ? 'ASSEMBLED' : 'OPEN'}</text>
 </svg>
 `;
 }
@@ -224,7 +232,7 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
         builder = author;
         arrivedAt = SEED_ARRIVALS[id] ?? null;
         const photographs = [`shots/parts/${id}-${bundleSha256}.jpg`, `shots/parts/${id}.jpg`];
-        shotUrl = photographs.find(path => existsSync(join(root, path))) ?? null;
+        shotUrl = photographs.find((path) => existsSync(join(root, path))) ?? null;
         if (existsSync(join(root, `shots/turntables/${id}.mp4`))) turntableUrl = `shots/turntables/${id}.mp4`;
         part = {
           gltfUrl: `parts/${id}/part.gltf`,
@@ -287,10 +295,13 @@ export function main() {
   mkdirSync(THUMBS_DIR, { recursive: true });
   for (const it of index.items) {
     const doc = readBaseJson(join(ROOT, 'desk/items', `${it.id}.json`), { unsignedIntegers: false });
-    const outName = it.built ? `${it.id}.svg` : `slot-${it.id}.svg`;
-    writeFileSync(join(THUMBS_DIR, outName), renderThumbSvg(doc, it.built), 'utf8');
+    const svg = renderThumbSvg(doc, it.built);
+    writeFileSync(join(THUMBS_DIR, `slot-${it.id}.svg`), svg, 'utf8');
+    if (it.built) {
+      writeFileSync(join(THUMBS_DIR, `${it.id}.svg`), svg, 'utf8');
+    }
   }
   writeFileSync(INDEX_PATH, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
-  console.log(`INDEX OK: ${index.counts.built} built, ${index.counts.open} open (${index.counts.total} street prop bays)`);
+  console.log(`INDEX OK: ${index.counts.built} assembled, ${index.counts.open} open (${index.counts.total} anatomical slots)`);
   return index;
 }

@@ -11,8 +11,8 @@
   <header class="topbar">
     <div class="brand">Open 3D Human Anatomy Atlas</div>
     <nav class="nav-links">
-      <a href="#street-scene">3D atlas</a>
-      <a href="#props">All 30 models</a>
+      <a href="#atlas-scene">3D atlas</a>
+      <a href="#structures">All 30 structures</a>
       <a href="#credits">Credits</a>
       <a href="https://loopfunder.com/help-build/human-anatomy-3d" target="_blank" rel="noopener">Contribute on Loopfunder</a>
       <a href="./docs/FORMAT.md">Format</a>
@@ -23,10 +23,10 @@
   <section class="hero">
     <div>
       <p class="eyebrow">Public-Domain CC0 3D Medical Atlas</p>
-      <h1>Open human anatomy, sculpted in Blender.</h1>
+      <h1>Assembled human anatomy, sculpted in Blender.</h1>
       <p>
-        Skeletal structures, cardiac chambers, cranial bones, organs, and neuroanatomy sculpted in Blender
-        as self-contained embedded glTF 2.0 reference models under CC0 public domain.
+        Skeletal structures, cardiac chambers, cranial bones, viscera, and neuroanatomy assembled into
+        a 1.75m standing anatomical reference body as embedded glTF 2.0 models under CC0 public domain.
       </p>
       <div id="kit-stats" class="stats-pill">Loading 3D anatomy atlas...</div>
     </div>
@@ -36,36 +36,50 @@
     </picture>
   </section>
 
-  <main id="street-scene" class="workspace">
+  <main id="atlas-scene" class="workspace">
     <section class="viewer-card">
       <div class="toolbar">
-        <div class="toolbar-group">
-          <button id="mode-orbit" class="btn is-active" type="button">Orbit</button>
-          <button id="mode-walk" class="btn" type="button">Walk gallery</button>
+        <div class="toolbar-group" role="group" aria-label="Camera presets">
+          <button class="btn is-active" type="button" data-preset="full">Full Body</button>
+          <button class="btn" type="button" data-preset="head">Head &amp; Neck</button>
+          <button class="btn" type="button" data-preset="thorax">Thorax &amp; Heart</button>
+          <button id="btn-isolate" class="btn" type="button">Isolate Selected</button>
+          <button id="btn-orbit" class="btn" type="button">Orbit</button>
         </div>
         <div class="toolbar-group">
-          <button class="btn" type="button" data-preset="market">Front hall</button>
-          <button class="btn" type="button" data-preset="north">North gallery</button>
-          <button class="btn" type="button" data-preset="south">South gallery</button>
-          <button class="btn" type="button" data-preset="overview">Overview</button>
+          <button id="btn-ghost" class="btn btn-toggle is-active" type="button" aria-pressed="true">Ghost body: On</button>
         </div>
-        <div id="walk-controls" class="toolbar-group" hidden>
-          <button class="btn" type="button" data-step="2,0">Forward</button>
-          <button class="btn" type="button" data-step="-2,0">Back</button>
-          <button class="btn" type="button" data-step="0,-1.5">Left</button>
-          <button class="btn" type="button" data-step="0,1.5">Right</button>
+      </div>
+
+      <div class="toolbar toolbar-layers">
+        <div class="toolbar-group" role="group" aria-label="Anatomical system layers">
+          <span class="toolbar-label">Systems</span>
+          <button class="btn btn-chip is-active" type="button" data-system="all">All</button>
+          <button class="btn btn-chip" type="button" data-system="skeletal"><span class="sys-dot sys-skeletal"></span>Skeletal</button>
+          <button class="btn btn-chip" type="button" data-system="cardiovascular"><span class="sys-dot sys-cardiovascular"></span>Cardiovascular</button>
+          <button class="btn btn-chip" type="button" data-system="organs"><span class="sys-dot sys-organs"></span>Organs</button>
+          <button class="btn btn-chip" type="button" data-system="nervous"><span class="sys-dot sys-nervous"></span>Nervous</button>
+          <button class="btn btn-chip" type="button" data-system="muscular"><span class="sys-dot sys-muscular"></span>Muscular</button>
         </div>
       </div>
 
       <div class="stage-wrap">
         <div id="stage"></div>
         <div id="plate-layer"></div>
+        <div class="stage-hint" aria-hidden="true">Drag to orbit · Scroll to zoom · Shift+drag to pan</div>
+      </div>
+
+      <div class="explode-bar">
+        <label class="explode-label" for="explode-range">Exploded View</label>
+        <input id="explode-range" type="range" min="0" max="100" value="0" aria-label="Exploded view separation">
+        <span id="explode-value" class="explode-value">0%</span>
+        <button id="explode-toggle" class="btn btn-compact" type="button">Explode</button>
       </div>
 
       <div id="replay-bar" class="replay-bar" hidden>
         <button id="replay-play" class="btn" type="button">Play build</button>
-        <input id="replay-range" type="range" min="0" max="6" value="6" aria-label="Build timeline">
-        <span id="replay-caption">All objects shown</span>
+        <input id="replay-range" type="range" min="0" max="3" value="3" aria-label="Build timeline">
+        <span id="replay-caption">All structures shown</span>
       </div>
 
       <div class="live-strip">
@@ -76,26 +90,31 @@
     </section>
 
     <aside id="inspector" class="inspector" aria-live="polite">
-      <p>Select any sculpted anatomical model or open plinth to inspect its geometry and ticket.</p>
+      <p>Select any assembled anatomical model or body marker to inspect its geometry and ticket.</p>
     </aside>
   </main>
 
-  <section id="props" class="section">
+  <section id="structures" class="section">
     <div class="section-head">
-      <h2>Opening 30 anatomical plinths</h2>
+      <h2>Opening 30 anatomical structures</h2>
       <label>
         Filter:
-        <select id="prop-filter">
-          <option value="all">All 30 models</option>
-          <option value="built">Sculpted models</option>
+        <select id="structure-filter">
+          <option value="all">All 30 structures</option>
+          <option value="built">Assembled models</option>
           <option value="open">Open tickets</option>
+          <option value="skeletal">Skeletal system</option>
+          <option value="cardiovascular">Cardiovascular system</option>
+          <option value="organs">Visceral organs</option>
+          <option value="nervous">Nervous &amp; sensory</option>
+          <option value="muscular">Muscular system</option>
           <option value="starter">Starter (light effort)</option>
           <option value="standard">Standard (standard effort)</option>
           <option value="showcase">Showcase (heavy effort)</option>
         </select>
       </label>
     </div>
-    <div id="prop-list" class="plot-grid"></div>
+    <div id="structure-list" class="plot-grid"></div>
   </section>
 
   <section id="credits" class="section">
