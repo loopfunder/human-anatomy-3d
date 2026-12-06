@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "project": "blender-10k",
+  "project": "human-anatomy-3d",
   "generated_by": "tools/registry/build-parts-index.mjs",
   "counts": {
     "total": 30,
@@ -9,7 +9,7 @@
   },
   "credits": [
     {
-      "handle": "~neon-anatomy-hero",
+      "handle": "~atlas-sculptor",
       "props": [
         {
           "id": "o0001",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "handle": "~neon-anatomy-v2",
+      "handle": "~atlas-anatomist",
       "props": [
         {
           "id": "o0003",
@@ -40,7 +40,7 @@
       "tier": "starter",
       "points": 5,
       "built": true,
-      "builder": "~neon-anatomy-hero",
+      "builder": "~atlas-sculptor",
       "arrivedAt": "2026-12-02T22:00:00Z",
       "street_placement": {
         "position": [
@@ -67,7 +67,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/o0001.svg",
+      "preview": "shots/parts/o0001.jpg",
       "detail": {
         "summary": "Anatomically proportioned ivory-bone skull with cranial sutures, zygomatic arches, nasal cavity, orbital rims, teeth arcades, and articulated mandible.",
         "tier": "starter",
@@ -92,8 +92,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "c671d4e7d00fa2bcf140bb12b8b130d9a883de0d02cf1f7483119fff207c309d",
-        "total_bytes": 941507,
+        "bundle_sha256": "22fbed4b60332981849d19bf4a1394d560f135c7cfca5f9d87c2da6506e35d9d",
+        "total_bytes": 968209,
         "turntableUrl": null
       },
       "geometry": {
@@ -108,8 +108,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.956,
         "distinct_normals": 2222,
-        "total_bytes": 941507,
-        "file_count": 2,
+        "total_bytes": 968209,
+        "file_count": 3,
         "bounds": {
           "min": [
             -0.32827502489089966,
@@ -138,7 +138,7 @@
       "tier": "starter",
       "points": 5,
       "built": true,
-      "builder": "~neon-anatomy-hero",
+      "builder": "~atlas-sculptor",
       "arrivedAt": "2026-12-02T22:05:00Z",
       "street_placement": {
         "position": [
@@ -165,7 +165,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/o0002.svg",
+      "preview": "shots/parts/o0002.jpg",
       "detail": {
         "summary": "Realistic myocardium geometry with left/right atria and ventricles, ascending aorta arch, superior vena cava, pulmonary trunk, and coronary vessels.",
         "tier": "starter",
@@ -190,8 +190,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "0080964aef7f97b5debeb071867b8a5e9f3b86356d3ef0a41bf5bc4bd6b0f80f",
-        "total_bytes": 1019232,
+        "bundle_sha256": "57ba369e10ca1d9eb9ed4d6e703c9da02820c7aefd5a2d4cb6e67959c0d81d03",
+        "total_bytes": 1045344,
         "turntableUrl": null
       },
       "geometry": {
@@ -206,8 +206,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.9661,
         "distinct_normals": 2184,
-        "total_bytes": 1019232,
-        "file_count": 2,
+        "total_bytes": 1045344,
+        "file_count": 3,
         "bounds": {
           "min": [
             -0.3407694101333618,
@@ -236,7 +236,7 @@
       "tier": "starter",
       "points": 5,
       "built": true,
-      "builder": "~neon-anatomy-v2",
+      "builder": "~atlas-anatomist",
       "arrivedAt": "2026-12-02T22:10:00Z",
       "street_placement": {
         "position": [
@@ -263,7 +263,7 @@
           0.6
         ]
       },
-      "preview": "thumbs/o0003.svg",
+      "preview": "shots/parts/o0003.jpg",
       "detail": {
         "summary": "Twelve paired curved costal arches, costal cartilage transitions, manubrium, sternal body, xiphoid process, and thoracic spine anchor.",
         "tier": "starter",
@@ -288,8 +288,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "db2ff402166e33d6e765a306a62d428f3f4463392f269a9d86a6cd8811ac9d31",
-        "total_bytes": 1199507,
+        "bundle_sha256": "7b91f2853e6c670f29b4ffc3536635414b12d11d9ab7a147ecf75588157f9c3b",
+        "total_bytes": 1224612,
         "turntableUrl": null
       },
       "geometry": {
@@ -304,8 +304,8 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.8889,
         "distinct_normals": 1951,
-        "total_bytes": 1199507,
-        "file_count": 2,
+        "total_bytes": 1224612,
+        "file_count": 3,
         "bounds": {
           "min": [
             -0.4433651566505432,

@@ -37,7 +37,7 @@
       ]
     },
     "limits": {
-      "max_files": 2,
+      "max_files": 3,
       "max_bytes": 2097152,
       "max_vertices": 24000,
       "min_triangles": 2500,

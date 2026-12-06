@@ -1,0 +1,10 @@
+/_site/
+/dist/
+/catalog.json
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+tmp/

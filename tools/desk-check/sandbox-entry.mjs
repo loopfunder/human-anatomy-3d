@@ -1,4 +1,4 @@
-// Container entry point for blender-10k sandbox.
+// Container entry point for human-anatomy-3d sandbox.
 import { createHash } from 'node:crypto';
 import { lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

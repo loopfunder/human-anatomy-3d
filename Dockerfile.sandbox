@@ -1,4 +1,4 @@
-# Reproducible Rung 1 sandbox image for blender-10k: minimal pinned Node 22 runtime.
+# Reproducible sandbox image for human-anatomy-3d: minimal pinned Node 22 runtime.
 # Runs the pure-Node deterministic glTF bundle verifier with --network=none and zero secrets.
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 

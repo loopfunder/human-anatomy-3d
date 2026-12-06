@@ -197,10 +197,35 @@ function collectBundleFiles(slotDir, prefix = '') {
   return out;
 }
 
+function loadDeskCreditsMap(root) {
+  const explicit = typeof process.env.DESK_CREDITS_PATH === 'string' && process.env.DESK_CREDITS_PATH.trim()
+    ? process.env.DESK_CREDITS_PATH.trim()
+    : null;
+  const creditsPath = explicit || join(root, 'desk/credits.json');
+  if (!existsSync(creditsPath)) return new Map();
+  try {
+    const doc = readBaseJson(creditsPath, { unsignedIntegers: false });
+    if (!doc || doc.schema !== 'loopfunder-desk-credits-v1' || !doc.items || typeof doc.items !== 'object') {
+      return new Map();
+    }
+    const map = new Map();
+    for (const [id, entry] of Object.entries(doc.items)) {
+      const maker = typeof entry?.maker === 'string' && entry.maker.trim()
+        ? entry.maker.trim()
+        : (Array.isArray(entry?.makers) && typeof entry.makers[0] === 'string' ? entry.makers[0].trim() : null);
+      if (maker) map.set(id, maker);
+    }
+    return map;
+  } catch {
+    return new Map();
+  }
+}
+
 export function buildIndexData(root = ROOT, { local = false } = {}) {
   const project = loadProject(join(root, 'desk/project.json'));
   const kit = readBaseJson(join(root, 'desk/kit.json'));
   const seedSet = new Set(kit.seedIds ?? []);
+  const deskCredits = loadDeskCreditsMap(root);
   const itemsDir = join(root, 'desk/items');
   const partsDir = join(root, 'parts');
   const itemFiles = readdirSync(itemsDir).filter((f) => /^o\d{4,5}\.json$/.test(f)).sort();
@@ -224,7 +249,9 @@ export function buildIndexData(root = ROOT, { local = false } = {}) {
         built = true;
         fingerprints.push({ item_id: id, fingerprint: verdict.fingerprint });
         let author = seedSet.has(id) ? SEED_AUTHOR : 'contributor';
-        if (!local && !seedSet.has(id)) {
+        if (deskCredits.has(id)) {
+          author = deskCredits.get(id);
+        } else if (!local && !seedSet.has(id)) {
           const rec = addedCredit(`parts/${id}/part.json`, root);
           const resolved = credit(rec, project.desk_bot_id);
           if (resolved) author = resolved;
