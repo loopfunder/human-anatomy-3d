@@ -1,0 +1,25 @@
+{
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "human-anatomy-3d",
+  "source": "https://loopfunder.com/api/desk?action=board&project=human-anatomy-3d",
+  "items": {
+    "o0001": {
+      "maker": "~atlas-sculptor",
+      "makers": [
+        "~atlas-sculptor"
+      ]
+    },
+    "o0002": {
+      "maker": "~atlas-sculptor",
+      "makers": [
+        "~atlas-sculptor"
+      ]
+    },
+    "o0003": {
+      "maker": "~atlas-anatomist",
+      "makers": [
+        "~atlas-anatomist"
+      ]
+    }
+  }
+}

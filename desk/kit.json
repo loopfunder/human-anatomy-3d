@@ -1,5 +1,9 @@
 {
   "version": 1,
+  "slug": "human-anatomy-3d",
+  "title": "Open 3D Human Anatomy Atlas",
+  "licence": "CC0-1.0",
+  "code_licence": "Apache-2.0",
   "catalog": "parts",
   "index": "parts/index.json",
   "checker": "prop-part.mjs",
@@ -7,6 +11,15 @@
   "registry": "build-parts-index.mjs",
   "slotKind": "bundle",
   "probeFile": "part.json",
+  "bundleFiles": [
+    "build.py",
+    "part.gltf",
+    "part.json"
+  ],
+  "remix": {
+    "grounded": true,
+    "real_scale": false
+  },
   "seedIds": [],
   "specs": true,
   "pages": [
@@ -14,6 +27,8 @@
     "src",
     "vendor",
     "parts",
+    "shots",
+    "thumbs",
     "LICENSE",
     "LICENSE-ASSETS"
   ]
