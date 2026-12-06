@@ -92,8 +92,8 @@
         "licence": "CC0-1.0",
         "tool": "Blender",
         "tool_version": "5.3.0",
-        "bundle_sha256": "22fbed4b60332981849d19bf4a1394d560f135c7cfca5f9d87c2da6506e35d9d",
-        "total_bytes": 968209,
+        "bundle_sha256": "393c1e15e041948b75fe12418878ac49c3c53664f154262a9f82a45871d274af",
+        "total_bytes": 969658,
         "turntableUrl": null
       },
       "geometry": {
@@ -108,7 +108,7 @@
         "degenerate_ratio": 0,
         "off_axis_area_share": 0.956,
         "distinct_normals": 2222,
-        "total_bytes": 968209,
+        "total_bytes": 969658,
         "file_count": 3,
         "bounds": {
           "min": [

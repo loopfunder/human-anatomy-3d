@@ -50,6 +50,7 @@ def _make_pbr_material(
 ):
     mat = bpy.data.materials.new(name=name)
     mat.use_nodes = True
+    mat.use_backface_culling = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
     if bsdf is None:
@@ -544,56 +545,96 @@ def build():
     bm_mand = bmesh.new()
     mand_steps = 28
     mand_segs = 14
-    mand_rings = []
+    mand_pts = []
+    mand_radii = []
     for i in range(mand_steps + 1):
         t = (i / mand_steps) * 2.0 - 1.0  # -1 (left condyle) .. 0 (chin) .. +1 (right condyle)
         at = abs(t)
         side = -1.0 if t < 0.0 else 1.0
         if at <= 0.58:
-            # Mandibular body parabolic arch (chin at y=-0.427, z_min=0.0)
+            # Mandibular body parabolic arch (chin at y=-0.417, z_min=0.0)
             u = at / 0.58
             ang = u * 1.18
             cx = side * 0.205 * math.sin(ang)
             cy = -0.405 + 0.310 * (1.0 - math.cos(ang))
             cz = 0.038 + 0.060 * (u ** 1.5)
-            # Section normal approx along tangent in XY
-            tx = math.cos(ang) * side
-            ty = math.sin(ang)
-            nx, ny = -ty * side, tx * side
             rx, rz = 0.022 + 0.005 * (1.0 - u), 0.038 + 0.010 * (1.0 - u)
             if at < 0.15:
                 cy -= 0.012 * (1.0 - at / 0.15)
                 cz = 0.036
         else:
-            # Ascending ramus curving up to condylar process in TMJ fossa
+            # Ascending ramus curving continuously from mandibular angle to condylar process in TMJ fossa
             u = (at - 0.58) / 0.42
-            cx = side * (0.190 + 0.052 * u)
-            cy = -0.118 + 0.165 * u
-            cz = 0.098 + 0.318 * (u ** 1.05)
-            nx, ny = side * 0.85, 0.52
-            rx = 0.020 * (1.0 - 0.25 * u)
-            rz = 0.044 * (1.0 - 0.35 * u) if u < 0.8 else 0.022
+            cx0 = 0.205 * math.sin(1.18)
+            cy0 = -0.405 + 0.310 * (1.0 - math.cos(1.18))
+            cx = side * (cx0 + (0.242 - cx0) * u)
+            cy = cy0 + (0.047 - cy0) * (1.45 * u - 0.45 * u * u)
+            cz = 0.098 + 0.318 * (0.45 * u + 0.55 * u * u)
+            rx = 0.022 * (1.0 - 0.32 * u)
+            rz = 0.044 * (1.0 - 0.50 * u)
+        mand_pts.append(mathutils.Vector((cx, cy, cz)))
+        mand_radii.append((rx, rz))
+
+    # Build continuous parallel-transport cross-section frames outward from chin (mid)
+    n_pts = len(mand_pts)
+    mid = n_pts // 2
+    tangents = []
+    for i in range(n_pts):
+        if i == 0:
+            t_vec = (mand_pts[1] - mand_pts[0]).normalized()
+        elif i == n_pts - 1:
+            t_vec = (mand_pts[-1] - mand_pts[-2]).normalized()
+        else:
+            t_vec = (mand_pts[i + 1] - mand_pts[i - 1]).normalized()
+        tangents.append(t_vec)
+
+    frames_u = [None] * n_pts
+    frames_v = [None] * n_pts
+    t_mid = tangents[mid]
+    u_mid = mathutils.Vector((0.0, 1.0, 0.0))
+    u_mid = (u_mid - t_mid * u_mid.dot(t_mid)).normalized()
+    v_mid = t_mid.cross(u_mid).normalized()
+    frames_u[mid] = u_mid
+    frames_v[mid] = v_mid
+
+    for i in range(mid + 1, n_pts):
+        t_cur = tangents[i]
+        u_prev = frames_u[i - 1]
+        u_cur = (u_prev - t_cur * u_prev.dot(t_cur)).normalized()
+        frames_u[i] = u_cur
+        frames_v[i] = t_cur.cross(u_cur).normalized()
+
+    for i in range(mid - 1, -1, -1):
+        t_cur = tangents[i]
+        u_next = frames_u[i + 1]
+        u_cur = (u_next - t_cur * u_next.dot(t_cur)).normalized()
+        frames_u[i] = u_cur
+        frames_v[i] = t_cur.cross(u_cur).normalized()
+
+    mand_rings = []
+    for i in range(n_pts):
+        c_vec = mand_pts[i]
+        u_vec = frames_u[i]
+        v_vec = frames_v[i]
+        rx, rz = mand_radii[i]
         ring = []
         for s in range(mand_segs):
             a = 2.0 * math.pi * s / mand_segs
-            ca, sa = math.cos(a), math.sin(a)
-            px = cx + nx * (rx * ca)
-            py = cy + ny * (rx * ca)
-            pz = cz + rz * sa
-            if pz < 0.0:
-                pz = 0.0
-            ring.append((px, py, pz))
+            pt = c_vec + u_vec * (rx * math.cos(a)) + v_vec * (rz * math.sin(a))
+            if pt.z < 0.0:
+                pt.z = 0.0
+            ring.append((pt.x, pt.y, pt.z))
         mand_rings.append(ring)
     _add_loft(bm_mand, mand_rings, mat_idx=0, cap_start=True, cap_end=True)
 
     # Bilateral coronoid processes projecting upward into zygomatic arch space
     for side in (-1.0, 1.0):
         cor_pts = [
-            (side * 0.205, -0.075, 0.230),
-            (side * 0.215, -0.098, 0.320),
+            (side * 0.205, -0.075, 0.215),
+            (side * 0.215, -0.098, 0.315),
             (side * 0.218, -0.110, 0.388),
         ]
-        _add_tube(bm_mand, cor_pts, [(0.018, 0.026), (0.013, 0.019), (0.006, 0.009)], segs=10, mat_idx=0)
+        _add_tube(bm_mand, cor_pts, [(0.018, 0.028), (0.013, 0.019), (0.006, 0.009)], segs=10, mat_idx=0)
     # Ensure exact Z=0.0 contact at mental protuberance
     min_z = min(v.co.z for v in bm_mand.verts)
     if min_z > 0.0:
